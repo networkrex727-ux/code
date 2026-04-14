@@ -1,0 +1,408 @@
+<!doctype html>
+<html lang="hi" class="h-full">
+<head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=AW-10833244160">
+</script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'AW-10833244160');
+</script>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>codewithkhatab</title>
+	<script src="https://cdn.tailwindcss.com/3.4.17"></script>
+	<script src="https://cdn.jsdelivr.net/npm/lucide@0.263.0/dist/umd/lucide.min.js"></script>
+	<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&amp;display=swap"
+		rel="stylesheet">
+	<style>
+		* {
+			font-family: 'Poppins', sans-serif;
+		}
+
+		.gradient-bg {
+			background: radial-gradient(circle at top left, #1a1a3a 0%, #0f0f23 50%, #050510 100%);
+		}
+
+		.glow-effect {
+			box-shadow: 0 0 40px rgba(99, 102, 241, 0.4), 0 0 80px rgba(139, 92, 246, 0.2);
+		}
+
+		.telegram-btn {
+			background: linear-gradient(135deg, #0088cc 0%, #00c6ff 50%, #0088cc 100%);
+			background-size: 200% auto;
+			position: relative;
+			overflow: hidden;
+			animation: shine 4s linear infinite;
+			border: 2px solid rgba(255, 255, 255, 0.2);
+		}
+
+		.telegram-btn::before {
+			content: '';
+			position: absolute;
+			top: -50%;
+			left: -50%;
+			width: 200%;
+			height: 200%;
+			background: linear-gradient(45deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+			transform: rotate(45deg);
+			animation: shimmer 3s infinite;
+		}
+
+		@keyframes shimmer {
+			0% { transform: translateX(-150%) rotate(45deg); }
+			100% { transform: translateX(150%) rotate(45deg); }
+		}
+
+		@keyframes shine {
+			0% { background-position: 0% 50%; }
+			50% { background-position: 100% 50%; }
+			100% { background-position: 0% 50%; }
+		}
+
+		.telegram-btn:hover {
+			transform: scale(1.05) translateY(-2px);
+			box-shadow: 0 15px 30px rgba(0, 136, 204, 0.6);
+		}
+
+		@keyframes float {
+			0%, 100% { transform: translateY(0px); }
+			50% { transform: translateY(-15px); }
+		}
+
+		@keyframes pulse-ring {
+			0% { transform: scale(0.95); opacity: 0.8; }
+			50% { transform: scale(1.15); opacity: 0.3; }
+			100% { transform: scale(0.95); opacity: 0.8; }
+		}
+
+		.profile-ring {
+			animation: pulse-ring 2s ease-in-out infinite;
+		}
+
+		.float-animation {
+			animation: float 4s ease-in-out infinite;
+		}
+
+		.card-glow {
+			background: rgba(255, 255, 255, 0.95);
+			border: 2px solid #6366f1;
+		}
+
+		.verified-badge {
+			background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+		}
+
+		.star-bg {
+			background-image: 
+				radial-gradient(1px 1px at 25% 25%, rgba(255, 255, 255, 0.4), transparent),
+				radial-gradient(1.5px 1.5px at 50% 50%, rgba(255, 255, 255, 0.3), transparent),
+				radial-gradient(1px 1px at 75% 75%, rgba(255, 255, 255, 0.4), transparent);
+			background-size: 150px 150px;
+		}
+
+		.trust-badge {
+			background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 100%);
+			box-shadow: 0 0 15px rgba(245, 158, 11, 0.4);
+		}
+
+		.feature-icon {
+			background: rgba(99, 102, 241, 0.15);
+		}
+	</style>
+	<style>
+		body {
+			box-sizing: border-box;
+		}
+
+		/* Global mobile height optimizations */
+		@media (max-height: 750px) {
+			.float-animation { margin-bottom: 0.15rem !important; }
+			.card-glow { padding: 0.85rem !important; margin-bottom: 0.35rem !important; border-radius: 1.25rem !important; }
+			#profile-image { height: 6rem !important; width: 6rem !important; }
+			#main-heading { font-size: 1.5rem !important; margin-bottom: 0.25rem !important; line-height: 1.2 !important; }
+			#sub-heading { margin-bottom: 0.5rem !important; font-size: 0.85rem !important; line-height: 1.2 !important; }
+			.space-y-1, .space-y-2 { margin-bottom: 0.5rem !important; }
+			.grid { margin-bottom: 0.5rem !important; gap: 0.35rem !important; }
+			.grid > div { padding: 0.35rem !important; }
+			.grid .text-base, .grid .text-xl { font-size: 1.15rem !important; }
+			.telegram-btn { padding-top: 0.65rem !important; padding-bottom: 0.65rem !important; font-size: 1rem !important; border-radius: 0.75rem !important; }
+			.trust-badge { margin-bottom: 0.15rem !important; padding: 0.15rem 0.5rem !important; }
+			#channel-name { font-size: 1rem !important; }
+		}
+
+		@media (max-height: 650px) {
+			.float-animation { display: flex; align-items: center; gap: 0.75rem; justify-content: center; margin-bottom: 0.15rem !important; }
+			.float-animation > .relative { margin-bottom: 0 !important; }
+			#profile-image { height: 5rem !important; width: 5rem !important; border-width: 2px !important; }
+			.trust-badge { padding: 0.1rem 0.4rem !important; }
+			#trust-text { font-size: 0.6rem !important; }
+			#channel-name { font-size: 0.9rem !important; margin-bottom: 0 !important; }
+			.card-glow { padding: 0.65rem !important; border-radius: 1rem !important; }
+			#main-heading { font-size: 1.25rem !important; }
+			#sub-heading { font-size: 0.75rem !important; margin-bottom: 0.35rem !important; }
+			.grid { margin-bottom: 0.35rem !important; }
+			.space-y-1, .space-y-2 { margin-bottom: 0.35rem !important; }
+			.telegram-btn { padding: 0.5rem !important; font-size: 0.9rem !important; }
+		}
+
+		@media (max-height: 550px) {
+			.trust-badge { display: none !important; }
+			.grid { display: none !important; }
+			.space-y-1, .space-y-2 { display: flex; flex-direction: row; gap: 0.35rem; margin-bottom: 0.25rem !important; }
+			.space-y-1 > div, .space-y-2 > div { flex: 1; padding: 0.25rem !important; margin-top: 0 !important; }
+			.feature-icon { display: none !important; }
+			#feature1, #feature2, #feature3 { font-size: 0.65rem !important; }
+		}
+	</style>
+
+<body class="h-screen h-[100dvh] gradient-bg star-bg overflow-hidden">
+	<div class="h-full w-full flex flex-col items-center justify-start pt-8 sm:pt-12 px-4 overflow-hidden">
+		<!-- Main Container -->
+		<div class="w-full max-w-sm mx-auto flex flex-col h-full justify-start"><!-- Profile Section -->
+			<div class="text-center mb-1 float-animation"><!-- Profile Image Container -->
+				<div class="relative inline-block mb-1"><!-- Animated Ring -->
+					<div class="absolute inset-0 rounded-full bg-gradient-to-r from-indigo-500 via-purple-500 to-pink-500 profile-ring"
+						style="padding: 4px; margin: -4px;"></div><!-- Profile Image - Replace src with your image -->
+					<div id="profile-image"
+						class="relative w-24 h-24 sm:w-28 sm:h-28 md:w-36 md:h-36 rounded-full overflow-hidden border-4 border-indigo-900 glow-effect mx-auto">
+						<!-- Replace this src with your PNG image URL --> <img
+							src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT3XF2S_KqBP06X3fmTqwKgaIinMKLZcm012qxUuVFjnXEBJpU-OLE7vnQ&s=10" alt="Profile"
+							class="w-full h-full object-cover"
+							onerror="this.style.background='linear-gradient(135deg, #6366f1, #8b5cf6)'; this.alt='Profile';">
+					</div><!-- Verified Badge -->
+					<div class="absolute -bottom-1 -right-1 verified-badge p-1 sm:p-2 rounded-full shadow-lg"><i
+							data-lucide="check" class="w-3 h-3 sm:w-4 sm:h-4 text-white"></i>
+					</div>
+				</div><!-- Channel Name -->
+				<h2 id="channel-name" class="text-xl font-bold text-white mb-0.5">VIP PREDICTION</h2>
+				<!-- Trust Badge -->
+				<div class="inline-flex items-center gap-2 trust-badge px-3 py-0.5 rounded-full mb-1"><i
+						data-lucide="shield-check" class="w-3.5 h-3.5 text-gray-900"></i> <span id="trust-text"
+						class="text-xs font-bold text-gray-900">TRUSTED DEVELOPER</span>
+				</div>
+			</div><!-- Main Content Card -->
+			<div
+				class="card-glow rounded-3xl p-3 sm:p-5 mb-2 backdrop-blur-sm bg-white overflow-hidden flex flex-col shrink-0">
+				<!-- Heading -->
+				<h1 id="main-heading"
+					class="text-2xl sm:text-3xl font-black text-center text-black mb-1 sm:mb-2 leading-tight drop-shadow-lg">
+					Welcome To Website<br>Development Services</h1>
+				<p id="sub-heading" class="text-center text-black mb-2 text-sm sm:text-base font-bold drop-shadow-md">
+					We are Trusted Group of Developers ,our Goal is To Provide Best Services To Our Clients</p><!-- Features -->
+				<div class="space-y-2 sm:space-y-3 mb-2 sm:mb-3">
+					<div class="flex items-center gap-3 bg-green-50 rounded-2xl p-1.5 sm:p-2.5 border-l-4 border-green-500 shadow-sm">
+						<div class="feature-icon bg-green-100 p-1.5 rounded-xl shadow-inner"><i data-lucide="target"
+								class="w-4.5 h-4.5 sm:w-5 sm:h-5 text-green-600"></i>
+						</div><span id="feature1" class="text-green-900 text-[13px] sm:text-base font-black tracking-tight drop-shadow-sm">Gaming Website Development</span>
+					</div>
+					<div class="flex items-center gap-3 bg-yellow-50 rounded-2xl p-1.5 sm:p-2.5 border-l-4 border-yellow-500 shadow-sm">
+						<div class="feature-icon bg-yellow-100 p-1.5 rounded-xl shadow-inner"><i data-lucide="trending-up"
+								class="w-4.5 h-4.5 sm:w-5 sm:h-5 text-yellow-600"></i>
+						</div><span id="feature2" class="text-yellow-900 text-[13px] sm:text-base font-black tracking-tight drop-shadow-sm">E-Commerce Development</span>
+					</div>
+					<div class="flex items-center gap-3 bg-blue-50 rounded-2xl p-1.5 sm:p-2.5 border-l-4 border-blue-500 shadow-sm">
+						<div class="feature-icon bg-blue-100 p-1.5 rounded-xl shadow-inner"><i data-lucide="users"
+								class="w-4.5 h-4.5 sm:w-5 sm:h-5 text-blue-600"></i>
+						</div><span id="feature3" class="text-blue-900 text-[13px] sm:text-base font-black tracking-tight drop-shadow-sm">Investment Platform Devlopment</span>
+					</div>
+					<div class="flex items-center gap-3 bg-green-50 rounded-2xl p-1.5 sm:p-2.5 border-l-4 border-green-500 shadow-sm">
+						<div class="feature-icon bg-green-100 p-1.5 rounded-xl shadow-inner"><i data-lucide="target"
+								class="w-4.5 h-4.5 sm:w-5 sm:h-5 text-green-600"></i>
+						</div><span id="feature1" class="text-green-900 text-[13px] sm:text-base font-black tracking-tight drop-shadow-sm">Best Service Provider</span>
+					</div>
+				</div><!-- Stats -->
+				<div class="grid grid-cols-3 gap-2 mb-2">
+					<div class="text-center bg-white/5 rounded-xl p-1.5 shadow-inner">
+						<div class="text-lg sm:text-xl font-black text-black">100%</div>
+						<div class="text-[11px] font-bold text-gray-600 uppercase">Acc.</div>
+					</div>
+					<div class="text-center bg-white/5 rounded-xl p-1.5 shadow-inner">
+						<div class="text-lg sm:text-xl font-black text-black">500+</div>
+						<div class="text-[11px] font-bold text-gray-600 uppercase">Users</div>
+					</div>
+					<div class="text-center bg-white/5 rounded-xl p-1.5 shadow-inner">
+						<div class="text-lg sm:text-xl font-black text-black">24/7</div>
+						<div class="text-[11px] font-bold text-gray-600 uppercase">Live</div>
+					</div>
+				</div><!-- CTA Button --> <a id="telegram-link"
+					href="https://t.me/primekhatab?text=Hi%20I%20want%20to%20Create%20a%20Websiteeee"
+					target="_blank" rel="noopener noreferrer"
+					class="telegram-btn flex items-center justify-center gap-2 w-full py-3 sm:py-4 rounded-xl text-white font-black text-base sm:text-lg transition-all duration-300 shadow-xl">
+					<svg class="w-5 h-5 sm:w-6 h-6" viewbox="0 0 24 24" fill="currentColor">
+						<path
+							d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.64 6.8c-.15 1.58-.8 5.42-1.13 7.19-.14.75-.42 1-.68 1.03-.58.05-1.02-.38-1.58-.75-.88-.58-1.38-.94-2.23-1.5-.99-.65-.35-1.01.22-1.59.15-.15 2.71-2.48 2.76-2.69a.2.2 0 00-.05-.18c-.06-.05-.14-.03-.21-.02-.09.02-1.49.95-4.22 2.79-.4.27-.76.41-1.08.4-.36-.01-1.04-.2-1.55-.37-.63-.2-1.12-.31-1.08-.66.02-.18.27-.36.74-.55 2.92-1.27 4.86-2.11 5.83-2.51 2.78-1.16 3.35-1.36 3.73-1.36.08 0 .27.02.39.12.1.08.13.19.14.27-.01.06.01.24 0 .38z" />
+					</svg><span id="button-text">Contact Now 🚀</span> </a> <!-- Urgency Text -->
+				<p class="text-center text-yellow-600 text-[11px] mt-1 font-bold animate-pulse uppercase tracking-wider">⚡ Limited Spots Available! Contact Now ⚡</p>
+			</div><!-- Trust Indicators -->
+			<div class="flex justify-center items-center gap-4 flex-wrap mb-1.5">
+				<div class="flex items-center gap-1 text-gray-600 text-[11px] font-bold"><i data-lucide="lock"
+						class="w-3 h-3"></i>
+					<span>Secure</span>
+				</div>
+				<div class="flex items-center gap-1 text-gray-600 text-[11px] font-bold"><i data-lucide="shield"
+						class="w-3 h-3"></i>
+					<span>Verified</span>
+				</div>
+				<div class="flex items-center gap-1 text-gray-600 text-[11px] font-bold"><i data-lucide="zap"
+						class="w-3 h-3"></i>
+					<span>Active 24/7</span>
+				</div>
+			</div><!-- Live Counter -->
+			<div class="text-center">
+				<div
+					class="inline-flex items-center gap-2 bg-green-500/10 border border-green-500/20 rounded-full px-3 py-1">
+					<span class="w-1.5 h-1.5 bg-green-500 rounded-full animate-pulse"></span> <span
+						class="text-green-700 text-[11px] font-bold uppercase tracking-tight"><span id="live-count">1,247</span> Online Now</span>
+				</div>
+			</div>
+		</div>
+	</div>
+	<script>
+		// Initialize Lucide icons
+		lucide.createIcons();
+
+		// Default configuration
+		const defaultConfig = {
+			channel_name: '🎯 VIP PREDICTION',
+			main_heading: '🔥 100% SURE SHOT<br>COLOR PREDICTION',
+			sub_heading: 'हमारे VIP Group में जुड़ें और रोज़ाना Sure Shot Predictions पाएं! 💰',
+			button_text: 'JOIN NOW - FREE 🚀',
+			telegram_link: 'https://t.me/primekhatab?text=Hello%20Main%20Colour%20Prediction%20Game%20khelna%20Chahta%20Hu',
+			feature1: '✅ Daily Sure Shot Predictions',
+			feature2: '📊 95%+ Accuracy Rate',
+			feature3: '👥 50,000+ Happy Members',
+			trust_text: 'SUPER TRUSTED',
+			background_color: '#0f0f23',
+			accent_color: '#6366f1',
+			button_color: '#0088cc',
+			text_color: '#ffffff',
+			secondary_text_color: '#9ca3af',
+			font_family: 'Poppins',
+			font_size: 16
+		};
+
+		// Live counter animation
+		function animateLiveCount() {
+			const countEl = document.getElementById('live-count');
+			let baseCount = 1247;
+
+			setInterval(() => {
+				const change = Math.floor(Math.random() * 20) - 10;
+				baseCount = Math.max(1000, Math.min(2000, baseCount + change));
+				countEl.textContent = baseCount.toLocaleString();
+			}, 3000);
+		}
+
+		animateLiveCount();
+
+		// Initialize Element SDK
+		if (window.elementSdk) {
+			window.elementSdk.init({
+				defaultConfig,
+				onConfigChange: async (config) => {
+					// Update channel name
+					document.getElementById('channel-name').textContent = config.channel_name || defaultConfig.channel_name;
+
+					// Update main heading
+					document.getElementById('main-heading').innerHTML = config.main_heading || defaultConfig.main_heading;
+
+					// Update sub heading
+					document.getElementById('sub-heading').textContent = config.sub_heading || defaultConfig.sub_heading;
+
+					// Update button text
+					document.getElementById('button-text').textContent = config.button_text || defaultConfig.button_text;
+
+					// Update telegram link
+					document.getElementById('telegram-link').href = config.telegram_link || defaultConfig.telegram_link;
+
+					// Update features
+					document.getElementById('feature1').textContent = config.feature1 || defaultConfig.feature1;
+					document.getElementById('feature2').textContent = config.feature2 || defaultConfig.feature2;
+					document.getElementById('feature3').textContent = config.feature3 || defaultConfig.feature3;
+
+					// Update trust text
+					document.getElementById('trust-text').textContent = config.trust_text || defaultConfig.trust_text;
+
+					// Update font
+					const fontFamily = config.font_family || defaultConfig.font_family;
+					document.body.style.fontFamily = `${fontFamily}, sans-serif`;
+
+					// Update font size
+					const fontSize = config.font_size || defaultConfig.font_size;
+					document.getElementById('main-heading').style.fontSize = `${fontSize * 1.75}px`;
+					document.getElementById('sub-heading').style.fontSize = `${fontSize * 0.875}px`;
+				},
+				mapToCapabilities: (config) => ({
+					recolorables: [
+						{
+							get: () => config.background_color || defaultConfig.background_color,
+							set: (value) => {
+								config.background_color = value;
+								window.elementSdk.setConfig({ background_color: value });
+							}
+						},
+						{
+							get: () => config.accent_color || defaultConfig.accent_color,
+							set: (value) => {
+								config.accent_color = value;
+								window.elementSdk.setConfig({ accent_color: value });
+							}
+						},
+						{
+							get: () => config.button_color || defaultConfig.button_color,
+							set: (value) => {
+								config.button_color = value;
+								window.elementSdk.setConfig({ button_color: value });
+							}
+						},
+						{
+							get: () => config.text_color || defaultConfig.text_color,
+							set: (value) => {
+								config.text_color = value;
+								window.elementSdk.setConfig({ text_color: value });
+							}
+						},
+						{
+							get: () => config.secondary_text_color || defaultConfig.secondary_text_color,
+							set: (value) => {
+								config.secondary_text_color = value;
+								window.elementSdk.setConfig({ secondary_text_color: value });
+							}
+						}
+					],
+					borderables: [],
+					fontEditable: {
+						get: () => config.font_family || defaultConfig.font_family,
+						set: (value) => {
+							config.font_family = value;
+							window.elementSdk.setConfig({ font_family: value });
+						}
+					},
+					fontSizeable: {
+						get: () => config.font_size || defaultConfig.font_size,
+						set: (value) => {
+							config.font_size = value;
+							window.elementSdk.setConfig({ font_size: value });
+						}
+					}
+				}),
+				mapToEditPanelValues: (config) => new Map([
+					['channel_name', config.channel_name || defaultConfig.channel_name],
+					['main_heading', config.main_heading || defaultConfig.main_heading],
+					['sub_heading', config.sub_heading || defaultConfig.sub_heading],
+					['button_text', config.button_text || defaultConfig.button_text],
+					['telegram_link', config.telegram_link || defaultConfig.telegram_link],
+					['feature1', config.feature1 || defaultConfig.feature1],
+					['feature2', config.feature2 || defaultConfig.feature2],
+					['feature3', config.feature3 || defaultConfig.feature3],
+					['trust_text', config.trust_text || defaultConfig.trust_text]
+				])
+			});
+		}
+</body>
+
+</html>
